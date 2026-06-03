@@ -1,0 +1,23 @@
+# Auto detect text files and normalize line endings to LF on commit
+* text=auto eol=lf
+
+# Go source
+*.go text diff=go
+go.mod text
+go.sum text linguist-generated=false
+
+# Scripts & docs
+*.md text
+*.ps1 text eol=crlf
+*.sh text eol=lf
+
+# License texts
+LICENSE text
+licenses/*.txt text
+
+# Pre-built release binaries (do not diff as text)
+bin/** -text linguist-generated=true
+bin/* binary
+
+# Windows executables in bin only (tracked)
+bin/*.exe binary
